@@ -1,44 +1,341 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
-    </nav>
-  </header>
+<!-- ... existing code ... -->
+    <!-- Header Section -->
+    <header class="pt-10 pb-6 border-b border-gray-200/80">
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
-    </section>
+      <!-- 1. Official UTM Faculty of Computing Logo Slot -->
+      <div class="mb-6 p-3.5 sm:p-4 bg-white rounded-xl border border-gray-200/90 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <!-- Logo Preview Frame (Replace src with 'images/utm-fc-logo.png' when hosting) -->
+          <div class="relative w-36 sm:w-44 h-12 sm:h-14 bg-[#f5f7fa] border border-dashed border-[#8a1538]/40 rounded-lg flex items-center justify-center overflow-hidden shrink-0">
+            <img
+              id="utmLogoImg"
+              src="images/utm-fc-logo.png"
+              alt="Official UTM Faculty of Computing Logo"
+              onload="this.classList.remove('hidden'); document.getElementById('utmLogoPlaceholder').classList.add('hidden');"
+              onerror="this.classList.add('hidden'); document.getElementById('utmLogoPlaceholder').classList.remove('hidden');"
+              class="hidden max-w-full max-h-full object-contain p-1.5"
+            >
+            <div id="utmLogoPlaceholder" class="flex items-center gap-2 px-2 text-center">
+              <svg class="w-5 h-5 text-[#8a1538] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z"></path>
+              </svg>
+              <span class="text-[11px] font-semibold text-gray-600 leading-tight">
+                UTM Faculty of Computing Logo
+              </span>
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#8a1538]">Faculty of Computing</p>
+            <p class="text-xs text-gray-500">
+              Universiti Teknologi Malaysia &bull; File path: <code class="px-1 py-0.5 bg-gray-100 rounded text-gray-700">images/utm-fc-logo.png</code>
+            </p>
+          </div>
+        </div>
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
-    </section>
+        <label class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#8a1538] bg-[#8a1538]/10 hover:bg-[#8a1538]/20 rounded-lg transition-colors cursor-pointer shrink-0">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+          </svg>
+          <span>Upload Logo</span>
+          <input type="file" accept="image/*" class="hidden" onchange="previewUploadedImage(event, 'utmLogoImg', 'utmLogoPlaceholder')">
+        </label>
+      </div>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
-    </section>
-  </main>
+      <!-- Hero Title & Profile Picture Row -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
 
-  <footer><p>© 2026 Your Name</p></footer>
+          <!-- 2. Profile Picture Slot (Replace src with 'images/profile.jpg' when hosting) -->
+          <div class="relative group shrink-0">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white border-2 border-[#8a1538]/30 shadow-sm overflow-hidden flex items-center justify-center">
+              <img
+                id="profilePicImg"
+                src="images/profile.jpg"
+                alt="Azra Qistina Binti Amir Hizam"
+                onload="this.classList.remove('hidden'); document.getElementById('profilePicPlaceholder').classList.add('hidden');"
+                onerror="this.classList.add('hidden'); document.getElementById('profilePicPlaceholder').classList.remove('hidden');"
+                class="hidden w-full h-full object-cover"
+              >
+              <div id="profilePicPlaceholder" class="flex flex-col items-center justify-center text-center p-2 text-gray-500">
+                <svg class="w-8 h-8 text-[#8a1538]/70 mb-1" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z"></path>
+                </svg>
+                <span class="text-[10px] font-semibold leading-tight text-gray-600">Your Photo</span>
+              </div>
+            </div>
+            <label
+              title="Upload your profile picture (images/profile.jpg)"
+              class="mt-2 w-full inline-flex items-center justify-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#8a1538] bg-white border border-[#8a1538]/30 hover:bg-[#8a1538] hover:text-white rounded-lg shadow-2xs transition-colors cursor-pointer"
+            >
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
+              </svg>
+              <span>Upload Photo</span>
+              <input type="file" accept="image/*" class="hidden" onchange="previewUploadedImage(event, 'profilePicImg', 'profilePicPlaceholder')">
+            </label>
+          </div>
+
+          <!-- Name & Course Title -->
+          <div>
+            <span class="inline-block px-3 py-1 mb-2.5 text-xs font-semibold tracking-wider uppercase text-[#8a1538] bg-[#8a1538]/10 rounded-full">
+              E-Portfolio &bull; Universiti Teknologi Malaysia
+            </span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#1f2937]">
+              AZRA QISTINA BINTI AMIR HIZAM
+            </h1>
+            <p class="mt-1.5 text-sm sm:text-base font-medium text-gray-600">
+              SCST1133 Data Engineering Ecosystem &nbsp;|&nbsp; Bachelor of Computer Science (Data Engineering), UTM
+            </p>
+            <p class="mt-1 text-xs text-gray-400">
+              Portrait slot path: <code class="px-1 py-0.5 bg-gray-100 rounded text-gray-600">images/profile.jpg</code>
+            </p>
+          </div>
+        </div>
+
+        <!-- View Switcher: Web Preview vs Markdown Source -->
+        <div class="flex items-center gap-2 self-start md:self-center shrink-0">
+          <button
+            id="toggleMarkdownBtn"
+            type="button"
+            onclick="toggleMarkdownView()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#8a1538] hover:bg-[#6b102b] active:scale-[0.99] rounded-xl shadow-sm transition-all cursor-pointer"
+          >
+            <svg id="toggleIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+            </svg>
+            <span id="toggleBtnText">View Markdown</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+<!-- ... existing code ... -->
+    <!-- Notification Toast for Clipboard Copy -->
+    <div id="toastMessage" class="hidden fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 text-sm font-medium text-white bg-[#1f2937] rounded-xl shadow-lg transition-opacity duration-300">
+      <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toastText">Markdown e-portfolio copied to clipboard!</span>
+    </div>
+
+    <!-- MARKDOWN SOURCE VIEW (Hidden by default) -->
+    <div id="markdownContainer" class="hidden my-6 bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-gray-50 border-b border-gray-200">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#8a1538]"></span>
+          <h2 class="text-sm font-bold text-[#1f2937]">README.md — Markdown E-Portfolio Source</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="copyMarkdown()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#8a1538] bg-[#8a1538]/10 hover:bg-[#8a1538]/20 rounded-lg transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+            </svg>
+            Copy Markdown
+          </button>
+          <button
+            type="button"
+            onclick="downloadMarkdown()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#8a1538] hover:bg-[#6b102b] rounded-lg transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+            Download README.md
+          </button>
+        </div>
+      </div>
+      <div class="p-6">
+        <p class="text-xs text-gray-500 mb-3">
+          Tip: Place your official logo at <code class="px-1.5 py-0.5 bg-gray-100 rounded text-[#8a1538]">images/utm-fc-logo.png</code> and your photo at <code class="px-1.5 py-0.5 bg-gray-100 rounded text-[#8a1538]">images/profile.jpg</code> in your repository so they render automatically in both HTML and Markdown.
+        </p>
+        <textarea
+          id="markdownOutput"
+          readonly
+          rows="26"
+          class="w-full p-4 text-xs sm:text-sm font-mono text-gray-800 bg-[#f5f7fa] border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8a1538]/40"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- MAIN PORTFOLIO CONTENT -->
+<!-- ... existing code ... -->
+          <!-- Artifact 1: Industry Talk in Creative Thinking -->
+          <article class="flex flex-col bg-[#f5f7fa]/70 border border-gray-200/80 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+            <div class="relative">
+              <img
+                id="workImg1"
+                src="https://placehold.co/600x360/8a1538/ffffff?text=Industry+Talk%3A+Creative+Thinking"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x360/1f2937/ffffff?text=Artifact+01';"
+                alt="Industry Talk in Creative Thinking"
+                class="w-full h-44 object-cover"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide bg-white/95 text-[#8a1538] rounded-lg shadow-sm">
+                Artifact 01
+              </span>
+              <label class="absolute bottom-2.5 right-2.5 px-2.5 py-1 text-[11px] font-semibold bg-white/95 hover:bg-white text-[#1f2937] rounded-lg shadow-sm cursor-pointer transition-colors">
+                Change Photo
+                <input type="file" accept="image/*" class="hidden" onchange="previewUploadedImage(event, 'workImg1')">
+              </label>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-lg font-bold text-[#1f2937] leading-snug">
+                Industry Talk in Creative Thinking
+              </h3>
+<!-- ... existing code ... -->
+          <!-- Artifact 2: Industry Visit -->
+          <article class="flex flex-col bg-[#f5f7fa]/70 border border-gray-200/80 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+            <div class="relative">
+              <img
+                id="workImg2"
+                src="https://placehold.co/600x360/1f2937/ffffff?text=Industry+Visit%3A+Data+Ecosystem"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x360/8a1538/ffffff?text=Artifact+02';"
+                alt="Industry Visit"
+                class="w-full h-44 object-cover"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide bg-white/95 text-[#8a1538] rounded-lg shadow-sm">
+                Artifact 02
+              </span>
+              <label class="absolute bottom-2.5 right-2.5 px-2.5 py-1 text-[11px] font-semibold bg-white/95 hover:bg-white text-[#1f2937] rounded-lg shadow-sm cursor-pointer transition-colors">
+                Change Photo
+                <input type="file" accept="image/*" class="hidden" onchange="previewUploadedImage(event, 'workImg2')">
+              </label>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-lg font-bold text-[#1f2937] leading-snug">
+                Industry Visit
+              </h3>
+<!-- ... existing code ... -->
+          <!-- Artifact 3: SUSKOM '26 -->
+          <article class="flex flex-col bg-[#f5f7fa]/70 border border-gray-200/80 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+            <div class="relative">
+              <img
+                id="workImg3"
+                src="https://placehold.co/600x360/6b102b/ffffff?text=SUSKOM+%2726"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x360/1f2937/ffffff?text=Artifact+03';"
+                alt="SUSKOM '26"
+                class="w-full h-44 object-cover"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide bg-white/95 text-[#8a1538] rounded-lg shadow-sm">
+                Artifact 03
+              </span>
+              <label class="absolute bottom-2.5 right-2.5 px-2.5 py-1 text-[11px] font-semibold bg-white/95 hover:bg-white text-[#1f2937] rounded-lg shadow-sm cursor-pointer transition-colors">
+                Change Photo
+                <input type="file" accept="image/*" class="hidden" onchange="previewUploadedImage(event, 'workImg3')">
+              </label>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-lg font-bold text-[#1f2937] leading-snug">
+                SUSKOM &rsquo;26
+              </h3>
+<!-- ... existing code ... -->
+  <!-- JavaScript for Markdown Generation, Image Preview Upload, and Clipboard Copy -->
+  <script>
+    // Complete Markdown content matching the e-portfolio sections & image slots
+    const portfolioMarkdown = `<p align="left">
+  <img src="images/utm-fc-logo.png" alt="Official UTM Faculty of Computing Logo" height="60" />
+</p>
+
+# AZRA QISTINA BINTI AMIR HIZAM
+**SCST1133 Data Engineering Ecosystem** | Bachelor of Computer Science (Data Engineering), Universiti Teknologi Malaysia (UTM)
+
+<img src="images/profile.jpg" alt="Azra Qistina Binti Amir Hizam" width="150" />
+
+---
+
+## Professional Profile
+<!-- ... existing code ... -->
+## Selected Work
+
+### 1. Industry Talk in Creative Thinking
+![Industry Talk in Creative Thinking](images/industry-talk.jpg)
+- **Overview:** Explored how structured creative thinking and design methodologies are applied to solve complex problems in modern technology and data engineering environments. Learned to frame ambiguous challenges from human-centric perspectives before architecting technical solutions.
+- **Key Focus:** Design Thinking, Problem Framing & Innovation Mindset
+
+### 2. Industry Visit
+![Industry Visit](images/industry-visit.jpg)
+- **Overview:** Gained firsthand exposure to real-world enterprise data workflows, infrastructure architecture, and day-to-day industry practices. Observed how data engineers collaborate across teams to maintain reliable pipelines and deliver actionable analytics at scale.
+- **Key Focus:** Enterprise Data Workflows, Industry Culture & Career Insights
+
+### 3. SUSKOM '26
+![SUSKOM '26](images/suskom-26.jpg)
+- **Overview:** Participated in *Sukan Sains Komputer 2026* (SUSKOM '26), strengthening teamwork, communication, and leadership alongside peers and seniors within UTM's computing community. Balanced academic commitments with active faculty engagement and sportsmanship.
+- **Key Focus:** Teamwork, Leadership & Faculty Community Engagement
+
+---
+
+## Course Reflection
+<!-- ... existing code ... -->
+    // Preview uploaded image directly in the browser using FileReader
+    function previewUploadedImage(event, imgId, placeholderId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const imgEl = document.getElementById(imgId);
+        if (imgEl) {
+          imgEl.src = e.target.result;
+          imgEl.classList.remove('hidden');
+        }
+        if (placeholderId) {
+          const placeholderEl = document.getElementById(placeholderId);
+          if (placeholderEl) {
+            placeholderEl.classList.add('hidden');
+          }
+        }
+        showToast('Image preview updated!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Copy Markdown text using execCommand fallback for iframe compatibility
+    function copyMarkdown() {
+      const outputArea = document.getElementById('markdownOutput');
+      if (!outputArea) return;
+
+      outputArea.select();
+      outputArea.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand('copy');
+        showToast('Markdown e-portfolio copied to clipboard!');
+      } catch (err) {
+        console.error('Failed to copy Markdown text:', err);
+      }
+    }
+
+    // Download Markdown as README.md file
+    function downloadMarkdown() {
+      const blob = new Blob([portfolioMarkdown], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'README.md';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded README.md!');
+    }
+
+    // Show temporary confirmation toast
+    function showToast(message) {
+      const toast = document.getElementById('toastMessage');
+      const toastText = document.getElementById('toastText');
+      if (!toast) return;
+      if (toastText && message) {
+        toastText.textContent = message;
+      }
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+  </script>
 </body>
 </html>
