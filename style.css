@@ -748,3 +748,17 @@ p {
   }
 }
 
+/* Multiple Images Grid */
+.image-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.image-gallery .artifact-img {
+  margin: 0;
+  height: 220px;
+  object-fit: cover;
+}
+
