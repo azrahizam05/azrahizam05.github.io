@@ -429,3 +429,45 @@ p {
     max-width: 190px;
   }
 }
+
+/* Heading with Inline Social Icons */
+.heading-with-icons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 3px solid var(--grey-border);
+  padding-bottom: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.heading-with-icons h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: var(--choco-main);
+  color: #f5f2ee;
+  border: 2px solid var(--choco-dark);
+  box-shadow: 2px 2px 0 var(--choco-dark);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.social-icons a:hover {
+  background-color: var(--caramel);
+  color: var(--choco-dark);
+  transform: translate(-1px, -1px);
+}
